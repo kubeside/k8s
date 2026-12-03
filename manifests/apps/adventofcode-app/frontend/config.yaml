@@ -6,7 +6,7 @@ metadata:
 data:
   config.json: |
     {
-      "year": 2025,
+      "year": 2026,
       "highlightDuration": 3600,
       "apiBase": "/api"
     }
