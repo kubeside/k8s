@@ -1,0 +1,38 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: logistikk
+  namespace: reverse-proxy-app
+spec:
+  parentRefs:
+    - name: http-gateway
+      namespace: gateways-system
+  hostnames:
+    - logistikk.imavgs.no
+  rules:
+    - backendRefs:
+        - name: logistikk
+          port: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: logistikk
+  namespace: reverse-proxy-app
+spec:
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: logistikk
+  namespace: reverse-proxy-app
+subsets:
+- addresses:
+  - ip: "10.3.0.5"
+  ports:
+  - port: 4000
+    protocol: TCP
