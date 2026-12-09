@@ -1,0 +1,38 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: kantine
+  namespace: reverse-proxy-app
+spec:
+  parentRefs:
+    - name: http-gateway
+      namespace: gateways-system
+  hostnames:
+    - kantine.imavgs.no
+  rules:
+    - backendRefs:
+        - name: kantine
+          port: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kantine
+  namespace: reverse-proxy-app
+spec:
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: kantine
+  namespace: reverse-proxy-app
+subsets:
+- addresses:
+  - ip: "10.3.0.6"
+  ports:
+  - port: 8080
+    protocol: TCP
