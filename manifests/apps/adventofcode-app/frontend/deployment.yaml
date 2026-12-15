@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: ghcr.io/kubeside/images/adventofcode@sha256:3f7606a11acbf853658f1aabf7030a0bb548cc6b947536f146d46affb55dbfb9
+          image: ghcr.io/kubeside/images/adventofcode@sha256:fc2dfe3ba3fd9e29575dd56a5a9d4cb83383b18b9067ffa27f03d17249cd219b
           ports:
             - containerPort: 80
           volumeMounts:
