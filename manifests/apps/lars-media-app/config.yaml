@@ -51,6 +51,11 @@ data:
             "duration": 10000
         },
         {
+            "type": "web",
+            "source": "https://aoc.imavgs.no/",
+            "duration": 60000
+        },
+        {
             "type": "video",
             "path": "static/Teaser.mov"
         },
